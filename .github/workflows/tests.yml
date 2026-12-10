@@ -1,0 +1,47 @@
+name: tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # Downloads the tiktoken cl100k_base encoding into data/.tiktoken so the real-tokenizer
+      # budget test runs instead of skipping. The test suite itself never touches gao.gov.
+      - name: Cache tokenizer encoding
+        uses: actions/cache@v6
+        with:
+          path: data/.tiktoken
+          key: tiktoken-cl100k_base
+
+      - name: Prepare tokenizer
+        run: uv run gao-protests setup
+
+      - name: Run tests
+        run: uv run pytest -p no:warnings -rs

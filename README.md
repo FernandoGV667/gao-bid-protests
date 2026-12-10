@@ -1,5 +1,7 @@
 # gao-bid-protests
 
+[![tests](https://github.com/FernandoGV667/gao-bid-protests/actions/workflows/tests.yml/badge.svg)](https://github.com/FernandoGV667/gao-bid-protests/actions/workflows/tests.yml)
+
 A local Python CLI that politely collects **public U.S. GAO bid protest decisions** from
 [www.gao.gov](https://www.gao.gov/legal/bid-protests/recent) and turns them into structured,
 section-aware chunks ready for a retrieval-augmented generation (RAG) pipeline.
@@ -107,7 +109,6 @@ Roughly in priority order:
    - with several agencies in the counsel block, `agency` takes the last one
    - outcome normalization should be checked on more cases (corrective action, withdrawals,
      modified recommendations, cost claims)
-6. **Continuous integration.** Add GitHub Actions running `uv run pytest` on pull requests.
 
 ## Project layout
 
