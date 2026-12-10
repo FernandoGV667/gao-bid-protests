@@ -108,9 +108,6 @@ Roughly in priority order:
    - outcome normalization should be checked on more cases (corrective action, withdrawals,
      modified recommendations, cost claims)
 6. **Continuous integration.** Add GitHub Actions running `uv run pytest` on pull requests.
-7. **License.** None is chosen yet, so by default others may not reuse the code. Add one (for
-   example MIT or Apache-2.0). The GAO decisions in `tests/fixtures/real/` are U.S. government works
-   and in the public domain.
 
 ## Project layout
 
@@ -135,3 +132,8 @@ tests/             # offline tests; fixtures include real GAO decisions
 
 Developer notes (schema conventions, observed site markup, PDF layout facts) are in
 [CLAUDE.md](CLAUDE.md).
+
+## License
+
+[MIT](LICENSE). The GAO decisions in `tests/fixtures/real/` are U.S. government works and in the
+public domain.
