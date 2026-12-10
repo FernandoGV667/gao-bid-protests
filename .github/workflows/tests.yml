@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2  # publishes exact tags only; there is no moving v10 tag
         with:
           python-version: ${{ matrix.python-version }}
           enable-cache: true
